@@ -1,0 +1,145 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 1. 添加 Spring Boot 父依赖 -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.1.5</version> <!-- Spring Boot 3.1.x 支持 Spring 6 和 Jakarta EE 9+ -->
+        <relativePath/>
+    </parent>
+
+    <groupId>com.itranswarp.learnjava</groupId>
+    <artifactId>spring-web-mvc-i18n</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging> <!-- 保持 WAR 打包方式，也支持部署到外部容器 -->
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <java.version>17</java.version> <!-- Spring Boot 会自动配置 compiler 插件 -->
+        
+        <!-- 保留原有的一些版本定义，但很多可以被 Spring Boot 管理 -->
+        <pebble.version>3.2.0</pebble.version>
+        <hsqldb.version>2.7.0</hsqldb.version>
+        
+        <!-- 这些版本可以被移除，因为 Spring Boot 会管理
+        <spring.version>6.0.0</spring.version>
+        <logback.version>1.4.4</logback.version>
+        <tomcat.version>10.1.1</tomcat.version>
+        <hikaricp.version>5.0.1</hikaricp.version>
+        -->
+    </properties>
+
+    <dependencies>
+        <!-- 2. 替换原有的 Spring 依赖为 Spring Boot Starter -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <!-- 这会包含 spring-webmvc, spring-context, spring-web, 以及嵌入的 Tomcat -->
+        </dependency>
+
+        <!-- 3. 添加 JDBC 支持 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+            <!-- 这会包含 spring-jdbc 和 HikariCP -->
+        </dependency>
+
+        <!-- 4. Jakarta Annotations (Spring Boot 已经管理版本) -->
+        <dependency>
+            <groupId>jakarta.annotation</groupId>
+            <artifactId>jakarta.annotation-api</artifactId>
+        </dependency>
+
+        <!-- 5. Servlet API (Spring Boot 已经包含，scope 自动管理) 
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        -->
+
+        <!-- 6. 集成Pebble View (保持不变) -->
+        <dependency>
+            <groupId>io.pebbletemplates</groupId>
+            <artifactId>pebble-spring6</artifactId>
+            <version>${pebble.version}</version>
+        </dependency>
+
+        <!-- 7. 日志依赖 (Spring Boot 已经包含 logback)
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+        </dependency>
+        -->
+
+        <!-- 8. HSQLDB (保持不变) -->
+        <dependency>
+            <groupId>org.hsqldb</groupId>
+            <artifactId>hsqldb</artifactId>
+            <version>${hsqldb.version}</version>
+        </dependency>
+
+        <!-- 10. 添加 Spring Boot 测试支持（可选） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+				<!-- Spring Boot DevTools：开发时自动重启 -->
+				<dependency>
+						<groupId>org.springframework.boot</groupId>
+						<artifactId>spring-boot-devtools</artifactId>
+						<scope>runtime</scope>
+						<optional>true</optional>
+				</dependency>
+    </dependencies>
+
+    <build>
+        <finalName>${project.artifactId}</finalName>
+        <plugins>
+            <!-- 11. Compiler plugin (可以被 Spring Boot 管理，但保留也可以) 
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+                    <encoding>UTF-8</encoding>
+                </configuration>
+            </plugin>
+            -->
+
+            <!-- 12. WAR plugin (保留，用于生成 WAR 包) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+
+            <!-- 13. 添加 Spring Boot Maven 插件 -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal> <!-- 将 WAR 包重新打包成可执行的 WAR -->
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,54 @@
+.DS_Store
+HELP.md
+.gradle
+dev.bat
+run.bat
+target/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+files
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+bin/
+logs/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+/web/src/config/env.js
+### VS Code ###
+.vscode/
+.idea/
+
+vue.config.js
+package-lock.json
+
+
+**/resources/*.yml
+
+upload/
+
+tmp/
+/*.docx
+LOG_PATH_IS_UNDEFINED
